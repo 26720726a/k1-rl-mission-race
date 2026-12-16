@@ -1,0 +1,23 @@
+# Keyboard for k1_mission_config.yaml. Copy of keyboard.yaml with:
+#  - selector_navigation.selector: motion_selector (skills + mimic motions)
+#  - velocity_step 0.1 (0.2 in keyboard.yaml) so ~0.3 normalized is reachable
+# Keys (hard-coded in keyboard_teleop.cpp, not configurable here):
+#   [1] Damping  [2] Ready Pose  [3] default skill (SkillFlat)  [4] switch to selected
+#   [Left]/[Right] choose skill/motion   W/S A/D Q/E velocity   Space stop
+topic: /keyboard_teleop/input
+publish_rate: 20.0
+velocity_step: 0.1
+
+input_code:
+  damping: 1
+  ready_pose: 2
+  velocity: 3
+  mimic: 4
+
+selector_navigation:
+  selector: motion_selector
+
+ui:
+  update_rate: 10.0
+  stale_timeout: 0.5
+  mode_status_topic: /ai_sapiens/mode_status

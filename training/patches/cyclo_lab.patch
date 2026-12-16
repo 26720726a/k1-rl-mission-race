@@ -1,0 +1,69 @@
+diff --git a/source/cyclo_lab/cyclo_lab/manager_based/mimic/config/k1_rev1/__init__.py b/source/cyclo_lab/cyclo_lab/manager_based/mimic/config/k1_rev1/__init__.py
+index 48ec371..e2179c9 100644
+--- a/source/cyclo_lab/cyclo_lab/manager_based/mimic/config/k1_rev1/__init__.py
++++ b/source/cyclo_lab/cyclo_lab/manager_based/mimic/config/k1_rev1/__init__.py
+@@ -60,3 +60,64 @@ gym.register(
+         "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:K1Rev1MimicPPORunnerCfg",
+     },
+ )
++
++gym.register(
++    id="Cyclo-Mimic-K1-Rev1-KickRight",
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    disable_env_checker=True,
++    kwargs={
++        "env_cfg_entry_point": f"{__name__}.kick_right_env_cfg:K1Rev1KickRightEnvCfg",
++        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:K1Rev1MimicPPORunnerCfg",
++    },
++)
++
++gym.register(
++    id="Cyclo-Mimic-K1-Rev1-KickRight-Play",
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    disable_env_checker=True,
++    kwargs={
++        "env_cfg_entry_point": f"{__name__}.kick_right_env_cfg:K1Rev1KickRightPlayEnvCfg",
++        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:K1Rev1MimicPPORunnerCfg",
++    },
++)
++
++gym.register(
++    id="Cyclo-Mimic-K1-Rev1-KickLeft",
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    disable_env_checker=True,
++    kwargs={
++        "env_cfg_entry_point": f"{__name__}.kick_left_env_cfg:K1Rev1KickLeftEnvCfg",
++        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:K1Rev1MimicPPORunnerCfg",
++    },
++)
++
++gym.register(
++    id="Cyclo-Mimic-K1-Rev1-KickLeft-Play",
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    disable_env_checker=True,
++    kwargs={
++        "env_cfg_entry_point": f"{__name__}.kick_left_env_cfg:K1Rev1KickLeftPlayEnvCfg",
++        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:K1Rev1MimicPPORunnerCfg",
++    },
++)
++
++
++gym.register(
++    id="Cyclo-Mimic-K1-Rev1-Jump",
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    disable_env_checker=True,
++    kwargs={
++        "env_cfg_entry_point": f"{__name__}.jump_env_cfg:K1Rev1JumpEnvCfg",
++        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:K1Rev1MimicPPORunnerCfg",
++    },
++)
++
++gym.register(
++    id="Cyclo-Mimic-K1-Rev1-Jump-Play",
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    disable_env_checker=True,
++    kwargs={
++        "env_cfg_entry_point": f"{__name__}.jump_env_cfg:K1Rev1JumpPlayEnvCfg",
++        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:K1Rev1MimicPPORunnerCfg",
++    },
++)

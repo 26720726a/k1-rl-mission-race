@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.bak*
+*.orig
+# run outputs (written next to the scripts by default)
+sim/auto_s3_hurdle_fast_runs.csv
+sim/*_runs.csv
+*_runs.csv
+course_runs.csv
+mission_log.npz
+mission.json
+logs/
+outputs/
+videos/
+*.mp4
+# training checkpoints are not shipped (only the exported onnx policies under policies/)
+*.pt
+*.pth
+*.ckpt
+core
+core.*
+.venv/

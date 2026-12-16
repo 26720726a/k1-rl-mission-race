@@ -1,0 +1,12 @@
+# S3 KickCMU on the OFFICIAL course map only (kick_s3_deploy.py applies it in memory).
+# Nothing in the ai_sapiens tree is written.  Paths are relative to the repository root.
+skill: MimicKickCMURight  # the state selector code 203 must run
+
+# policy; for the other checkpoint use (not shipped) model_11500/policy.onnx
+onnx: policies/kick_cmu_s3/model_12000/policy.onnx
+# end of the reference motion [s]; the walking skill takes over after it (3.70 = whole clip)
+time_end: 3.70
+
+# files the port already reads for this skill: checked, not replaced
+sim2real_yaml: policies/ai_sapiens_sim2real/assets/k1/mimic/kick_cmu_right/params/sim2real.yaml
+reference_csv: policies/ai_sapiens_sim2real/assets/k1/mimic/kick_cmu_right/params/kick_cmu_right.csv

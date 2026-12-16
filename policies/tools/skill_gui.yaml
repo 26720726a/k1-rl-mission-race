@@ -1,0 +1,59 @@
+# skill_gui.py 전용 설정 (C++ / 상태 머신 설정과 무관).
+# 스킬 목록·코드·속도 범위는 여기가 아니라 k1_mission_config.yaml 의 motion_selector 표와
+# 각 스킬 assets/.../params/sim2real.yaml 에서 실행 시 읽는다.
+# 이 파일에 없는 상태 이름은 GUI 에 상태 이름 그대로 표시되고, 안내 문구는 자동 생성분만 나온다.
+
+# 상태 이름 -> 한글 표시 이름 (스킬, 동작, 그리고 상태 표시줄의 모드 이름)
+names:
+  Damping: 감쇠(비상 정지)
+  ReadyPose: 준비 자세
+  ZeroPose: 영점 자세
+  Velocity: 보행(기존)
+  SkillFlat: 평지
+  SkillRough: 험지
+  SkillStairs: 계단
+  SkillGetup: 기상
+  MimicSquat: 스쿼트
+  MimicDance1: 댄스 1
+  MimicDance2: 댄스 2
+  MimicKickRight: 오른발 킥
+  MimicKickCMURight: 오른발 킥(CMU)
+  MimicKickLeft: 왼발 킥
+  MimicJump: 점프
+
+# 스킬별 안내 문구 (선택). 속도 범위에서 자동 계산되는 문구(후진 불가 등)는 뒤에 자동으로 붙는다.
+hints:
+  Damping: 감쇠 중. 준비 자세 [2] 부터 시작.
+  ReadyPose: 준비 자세. MuJoCo 창에서 R(크레인 해제) 후 보행 시작 [3].
+  SkillFlat: 평지 보행. 전·후·좌우·회전 모두 사용 가능.
+  SkillRough: 험지(경사·돌). 후진은 정책 범위가 0 이라 효과 없음.
+  # 학습 명령 분포가 전진 0.3~0.5 m/s (reports/stairs_cmd_curriculum.md:14, 스킬 yaml 범위는 0~0.5).
+  # mimic 끝나면 mimic_defaults.on_complete(SkillFlat)로 복귀 (k1_mission_config.yaml:33-37).
+  MimicSquat: 동작 재생 중. 끝나면 평지로 돌아감.
+  MimicDance1: 동작 재생 중. 끝나면 평지로 돌아감.
+  MimicDance2: 동작 재생 중. 끝나면 평지로 돌아감.
+  MimicKickRight: 동작 재생 중. 끝나면 평지로 돌아감. 공 위치는 관측에 없어 open-loop 동작.
+  MimicKickCMURight: 동작 재생 중(3.7 s). 끝나면 평지로 돌아감. 1단계(동작 추적) 정책이라 공을 맞히도록 학습되지 않음.
+  MimicKickLeft: 동작 재생 중. 끝나면 평지로 돌아감. 공 위치는 관측에 없어 open-loop 동작.
+  MimicJump: 동작 재생 중. 끝나면 평지로 돌아감. 중간 체크포인트(5000 iter) 정책.
+  SkillGetup: 넘어진 상태에서 일어서기. 속도 명령은 0 고정. 일어선 뒤 평지 스킬로 수동 전환.
+  SkillStairs: 계단은 0.3~0.5 m/s 권장. 멈출 때는 정지 버튼으로.
+
+# 코드 범위 -> 그룹 (설정 파일 주석: 100~199 보행 스킬, 200~209 mimic).
+# 범위 밖 코드는 "기타" 그룹의 작은 버튼으로 표시된다 (누락 없이 항상 버튼이 생긴다).
+code_groups:
+  locomotion: [100, 199]
+  motion: [200, 209]
+
+# 별도 칸 구성: 여기 적은 코드는 코드 범위 칸(보행/동작)에서 빠지고 이 칸에 나온다.
+# 새 동작을 만들면 selector 표에 코드를 추가한 뒤 아래 codes 에 코드만 적으면 된다 (GUI 코드 수정 불필요).
+# 표에 없는 코드는 무시하고 경고만 출력한다.
+groups:
+  - title: 동작 스킬 2
+    codes: [203, 204, 205, 206]
+
+# 준비 중 버튼 (비활성 표시용). 비어 있으면 "준비 중" 칸을 그리지 않는다.
+pending_buttons: []
+
+# 모드를 알 수 없을 때 안내 칸에 표시할 기본 문구
+default_hint: 준비 자세 → MuJoCo 창에서 R(크레인 해제) → 보행 시작 → 스킬 선택

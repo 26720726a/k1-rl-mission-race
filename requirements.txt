@@ -1,0 +1,4 @@
+# Installed ON TOP of the official course environment (kw_rl_termprj_2026 ./setup.sh -> .venv, Python 3.11).
+# Everything else (mujoco 3.5.0, mjlab 1.2.0, torch, numpy, pyyaml, ...) is pinned by the official requirements.lock.txt.
+onnxruntime==1.32.0
+flatbuffers==25.12.19

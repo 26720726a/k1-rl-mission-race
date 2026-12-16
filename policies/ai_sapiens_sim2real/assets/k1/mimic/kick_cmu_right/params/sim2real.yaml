@@ -1,0 +1,214 @@
+policy_joints:
+- left_hip_pitch_joint
+- right_hip_pitch_joint
+- waist_yaw_joint
+- left_hip_roll_joint
+- right_hip_roll_joint
+- left_shoulder_pitch_joint
+- right_shoulder_pitch_joint
+- left_hip_yaw_joint
+- right_hip_yaw_joint
+- left_shoulder_roll_joint
+- right_shoulder_roll_joint
+- left_knee_joint
+- right_knee_joint
+- left_shoulder_yaw_joint
+- right_shoulder_yaw_joint
+- left_ankle_pitch_joint
+- right_ankle_pitch_joint
+- left_elbow_joint
+- right_elbow_joint
+- left_ankle_roll_joint
+- right_ankle_roll_joint
+- left_wrist_roll_joint
+- right_wrist_roll_joint
+step_dt: 0.02
+joint_properties:
+  left_hip_pitch_joint:
+    default_position: -0.3
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  right_hip_pitch_joint:
+    default_position: -0.3
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  waist_yaw_joint:
+    default_position: 0.0
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  left_hip_roll_joint:
+    default_position: 0.0
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  right_hip_roll_joint:
+    default_position: 0.0
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  left_shoulder_pitch_joint:
+    default_position: 0.2
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  right_shoulder_pitch_joint:
+    default_position: 0.2
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  left_hip_yaw_joint:
+    default_position: 0.0
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  right_hip_yaw_joint:
+    default_position: 0.0
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  left_shoulder_roll_joint:
+    default_position: 0.2
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  right_shoulder_roll_joint:
+    default_position: -0.2
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  left_knee_joint:
+    default_position: 0.63
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  right_knee_joint:
+    default_position: 0.63
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  left_shoulder_yaw_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  right_shoulder_yaw_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  left_ankle_pitch_joint:
+    default_position: -0.33
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  right_ankle_pitch_joint:
+    default_position: -0.33
+    stiffness: 76.5
+    damping: 4.87
+    position_limit: null
+  left_elbow_joint:
+    default_position: 0.6
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  right_elbow_joint:
+    default_position: 0.6
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  left_ankle_roll_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  right_ankle_roll_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  left_wrist_roll_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+  right_wrist_roll_joint:
+    default_position: 0.0
+    stiffness: 22.3
+    damping: 1.42
+    position_limit: null
+commands: {}
+actions:
+  joint_pos:
+    clip: null
+    scale: [0.317, 0.317, 0.317, 0.317, 0.317, 0.53, 0.53, 0.317, 0.317, 0.53, 0.53,
+      0.317, 0.317, 0.53, 0.53, 0.317, 0.317, 0.53, 0.53, 0.53, 0.53, 0.53, 0.53]
+    offset: [-0.3, -0.3, 0.0, 0.0, 0.0, 0.2, 0.2, 0.0, 0.0, 0.2, -0.2, 0.63, 0.63,
+      0.0, 0.0, -0.33, -0.33, 0.6, 0.6, 0.0, 0.0, 0.0, 0.0]
+    delay_probs:
+    - 0.4
+    - 0.5
+    - 0.1
+    fixed_delay_steps: null
+    obs_delay_prob: 0.4
+    fixed_obs_delay_steps: null
+observations:
+  motion_command:
+    params:
+      command_name: reference_trajectory
+    clip: null
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    history_length: 1
+  motion_anchor_ori_b:
+    params:
+      command_name: reference_trajectory
+    clip: null
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    history_length: 1
+  base_ang_vel:
+    params: {}
+    clip: null
+    scale: [1.0, 1.0, 1.0]
+    history_length: 1
+  joint_pos_rel:
+    params: {}
+    clip: null
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    history_length: 1
+  joint_vel_rel:
+    params: {}
+    clip: null
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    history_length: 1
+  last_action:
+    params: {}
+    clip: null
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    history_length: 1
+  ball_position_b:
+    params:
+      command_name: reference_trajectory
+      asset_name: ball
+      # deploy only: training value (torso frame, reference frame 0), used when there is no ball
+      fallback_b: [0.7172, -0.3462, -0.4941]
+    clip: [-8.0, 8.0]
+    scale: [1.0, 1.0, 1.0]
+    history_length: 1
+  goal_position_b:
+    params:
+      command_name: reference_trajectory
+      # deploy only: goal point = ball + goal_distance toward the map's goal centre, z = goal_height
+      goal_distance: 1.48
+      goal_height: 0.11
+      # deploy only: training value (torso frame, reference frame 0), used when there is no ball
+      fallback_b: [2.162, -0.4281, -0.1839]
+    clip: [-8.0, 8.0]
+    scale: [1.0, 1.0, 1.0]
+    history_length: 1
