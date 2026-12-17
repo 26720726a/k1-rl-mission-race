@@ -1,3 +1,72 @@
+<h1 align="center">K1 RL Mission Race</h1>
+
+<p align="center">
+  <b>RL-based locomotion & motion skills for ROBOTIS AI Sapiens K1</b><br>
+  Trained in Isaac Lab (cyclo_lab) · Autonomous mission run in MuJoCo
+</p>
+
+<p align="center">
+  JiSeong KIM · Kwangwoon University, Robotics
+</p>
+
+<p align="center">
+  <a href="#demo"><img src="https://img.shields.io/badge/Demo-Video-red?style=for-the-badge"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick-Start-blue?style=for-the-badge"></a>
+  <a href="docs/"><img src="https://img.shields.io/badge/Docs-Reports-green?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB">
+  <img src="https://img.shields.io/badge/MuJoCo-3.5.0-orange">
+  <img src="https://img.shields.io/badge/Isaac%20Lab-cyclo__lab-76B900">
+  <img src="https://img.shields.io/badge/License-Apache--2.0-lightgrey">
+</p>
+
+---
+
+## Demo
+
+Full official course, autonomous run (uncut).
+
+https://github.com/user-attachments/assets/bd543eec-9bfd-4858-9406-a11c27d07ed2
+
+## Overview
+
+The K1 humanoid runs the official course (rough terrain → stairs → soccer shot → hurdles → bonus jump) by switching between skill policies. Each skill is a separate policy trained in Isaac Lab and deployed in MuJoCo.
+
+```mermaid
+flowchart LR
+  A[Isaac Lab<br>cyclo_lab] -->|train skill policies| B[ONNX policies]
+  B --> C[MuJoCo<br>official course]
+  C --> D[Autonomous driver<br>section-based skill switching]
+```
+
+## Skills
+
+| Skill | Method | Reference motion |
+|---|---|---|
+| Flat / Rough / Stairs / Hurdle | Reward-based RL (locomotion) | – |
+| Soccer kick (right) | Motion imitation + goal reward | CMU mocap 74_06 |
+| Jump (bonus hurdle) | Motion imitation | NVIDIA Kimodo (jump_60_130) |
+
+Skill switching order in a run: Flat → Rough → Flat → Stairs → Flat → Kick → Flat → Hurdle → Flat → Jump → Flat
+
+## Results
+
+Headless evaluation on a clean clone (official course repo @ 6ebcef6b, CPU, seeds 0–4).
+
+| Metric | Result |
+|---|---|
+| Course completion | 5 / 5 |
+| Goal scored | 5 / 5 |
+| Bonus hurdle cleared | 5 / 5 |
+| Lap time (mean / min / max) | 112.30 s / 98.22 s / 122.62 s |
+| Finish incl. bonus (mean) | 124.50 s |
+
+Note: the headless log reports a fall after the bonus jump; in the viewer the robot lands and stays up. The cause of the log entry is not investigated yet.
+
+---
+
 # K1 RL Mission Race
 
 > **요약 (한국어)**
