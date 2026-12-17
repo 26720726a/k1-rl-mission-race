@@ -37,30 +37,36 @@
 <section id="skills">
   <h2>Skills</h2>
   <div class="grid">
-      <div class="card"><div class="ph" data-skill="flat">video coming soon</div><h3>Flat</h3><p>Reward-based RL (locomotion).</p></div>
-      <div class="card"><div class="ph" data-skill="rough">video coming soon</div><h3>Rough</h3><p>Reward-based RL on the rough-terrain strip.</p></div>
-      <div class="card"><div class="ph" data-skill="stairs">video coming soon</div><h3>Stairs</h3><p>Reward-based RL for the stairs.</p></div>
-      <div class="card"><div class="ph" data-skill="hurdle">video coming soon</div><h3>Hurdle</h3><p>Reward-based RL for the small hurdles.</p></div>
-      <div class="card"><div class="ph" data-skill="kick">video coming soon</div><h3>Soccer kick</h3><p>Motion imitation + goal reward. Reference: CMU mocap 74_06.</p></div>
-      <div class="card"><div class="ph" data-skill="jump">video coming soon</div><h3>Jump</h3><p>Motion imitation. Reference: Kimodo jump_60_130.</p></div>
+      <div class="card"><h3>Flat</h3><p>Reward-based RL (locomotion).</p></div>
+      <div class="card"><video autoplay muted loop playsinline preload="metadata" src="static/videos/skill_rough.mp4"></video><h3>Rough</h3><p>Reward-based RL on the rough-terrain strip.</p></div>
+      <div class="card"><video autoplay muted loop playsinline preload="metadata" src="static/videos/skill_stairs.mp4"></video><h3>Stairs</h3><div class="cap">Ascent → Descent</div><p>Reward-based RL for the stairs.</p></div>
+      <div class="card"><video autoplay muted loop playsinline preload="metadata" src="static/videos/skill_hurdle.mp4"></video><h3>Hurdle</h3><p>Reward-based RL for the small hurdles.</p></div>
+      <div class="card"><video autoplay muted loop playsinline preload="metadata" src="static/videos/skill_kick.mp4"></video><h3>Soccer kick</h3><p>Motion imitation + goal reward. Reference: CMU mocap 74_06.</p></div>
+      <div class="card"><video autoplay muted loop playsinline preload="metadata" src="static/videos/skill_jump.mp4"></video><h3>Jump</h3><p>Motion imitation. Reference: Kimodo jump_60_130.</p></div>
   </div>
 </section>
 
 <section id="challenges">
   <h2>Key Challenges</h2>
-  <div class="chal"><h3>(a) Jump: lands in Isaac, fails in MuJoCo</h3><dl>
-    <dt>Observation</dt><dd>The jump policy lands in Isaac Lab but fails in MuJoCo. Failure rate: <span class="todo">TODO: no figure in reports/</span>.</dd>
-    <dt>Hypothesis</dt><dd>The reference clip exceeds the actuator joint-velocity limits (up to 1.72&times; for 6 joints), and MuJoCo applies a different velocity limit than the Isaac training default (11.519 rad/s).</dd>
-    <dt>Experiment</dt><dd>Retrain with the leg joint-velocity limit randomized, U(11.519, 40) rad/s (ankle roll U(20.944, 40)), so the policy sees MuJoCo's conditions.</dd>
-    <dt>Result</dt><dd>The retrained policy (jump130) clears the bonus hurdle 5/5 in the MuJoCo run (see Results). Whether it also works at the true 11.519 rad/s limit is unverified (reports/jump130_setup.md).</dd>
+  <div class="chal"><h3>(a) Jump: lands in Isaac, fails in MuJoCo</h3>
+    <div class="pair"><figure><video controls muted playsinline loop preload="metadata" src="static/videos/jump_before.mp4"></video><figcaption>Before: MuJoCo, landing fails</figcaption></figure>
+    <figure><video controls muted playsinline loop preload="metadata" src="static/videos/jump_after.mp4"></video><figcaption>After: velocity-limit randomization (Isaac vs. MuJoCo)</figcaption></figure></div>
+    <dl>
+    <dt>Observation</dt><dd>Our own observation: the jump policy lands in Isaac Lab but fails to land in MuJoCo.</dd>
+    <dt>Hypothesis</dt><dd>The reference clip exceeds the actuator joint-velocity limit (up to 1.72&times; on 6 joints, limit 11.519 rad/s), so the Isaac default and the MuJoCo conditions differ in how much velocity the legs can deliver.</dd>
+    <dt>Experiment</dt><dd>Retrain with the leg joint-velocity limit randomized, U(11.519, 40) rad/s (ankle roll U(20.944, 40)); MuJoCo conditions are evaluated with the limit set to 40.</dd>
+    <dt>Result</dt><dd>The retrained jump130 policy clears the bonus hurdle 5/5 in the full-course MuJoCo run (see Results). Whether it also works at the true 11.519 rad/s limit is unverified (reports/jump130_setup.md).</dd>
   </dl></div>
-  <div class="chal"><h3>(b) Soccer shot: tracking the motion and scoring</h3><dl>
+  <div class="chal"><h3>(b) Soccer shot: tracking the motion and scoring</h3>
+    <div class="pair"><figure><video controls muted playsinline loop preload="metadata" src="static/videos/kick_human.mp4"></video><figcaption>Human mocap (CMU 74_06)</figcaption></figure>
+    <figure><video controls muted playsinline loop preload="metadata" src="static/videos/kick_k1.mp4"></video><figcaption>Retargeted to K1</figcaption></figure></div>
+    <dl>
     <dt>Observation</dt><dd>With the stage-1 policy, only 8.3% of 4096 trials scored; 36% of contacts inside the valid zone did not use the right foot.</dd>
     <dt>Hypothesis</dt><dd>A pure motion-tracking reward does not push the ball toward the goal, so a goal term is needed.</dd>
     <dt>Experiment</dt><dd>Reward = 0.5 &times; motion tracking + 0.5 &times; goal. The goal half is split 70 for scoring and 30 for direction (direction &sigma; widened from 0.15 to 0.30 rad).</dd>
-    <dt>Result</dt><dd>On a scored trial the goal term carries about 0.51&ndash;0.53 of the reward, close to the designed 0.50. Final trained-policy scoring rate in training: <span class="todo">TODO: not in reports/</span>. In the full course run the goal was scored 5/5.</dd>
+    <dt>Result</dt><dd>On a scored trial the goal term carries about 0.51&ndash;0.53 of the reward, close to the designed 0.50. Goal 5/5 in full-course evaluation (seeds 0&ndash;4).</dd>
   </dl></div>
-</section>
+  </section>
 
 <section id="results">
   <h2>Results</h2>

@@ -32,3 +32,5 @@ video{display:block;width:100%;border-radius:10px;background:#000}
 .ack{max-width:760px;margin:0 auto;color:var(--mute);font-size:.95rem}
 footer{text-align:center;color:var(--mute);padding:28px 0 48px;border-top:1px solid var(--line);font-size:.9rem}
 @media(max-width:600px){header{padding-top:40px}.abstract{text-align:left}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}.pair figure{margin:0}.pair figcaption,.card .cap{text-align:center;color:var(--mute);font-size:.88rem;margin-top:4px}.card .cap{margin:0 0 4px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
