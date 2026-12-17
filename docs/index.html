@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K1 RL Mission Race</title>
+<meta name="description" content="RL-based locomotion and motion skills for ROBOTIS AI Sapiens K1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header>
+  <h1>K1 RL Mission Race</h1>
+  <p class="sub">RL-based locomotion &amp; motion skills for ROBOTIS AI Sapiens K1</p>
+  <p class="authors">JiSeong KIM</p><p class="affil">Kwangwoon University, Robotics</p>
+  <div class="btns">
+    <a class="btn" href="https://github.com/26720726a/k1-rl-mission-race">Code</a>
+    <a class="btn" href="#demo">Video</a>
+    <a class="btn" href="https://github.com/26720726a/k1-rl-mission-race/tree/main/reports">Reports</a>
+  </div>
+</header>
+
+<section id="demo">
+  <video controls muted playsinline preload="metadata" src="static/videos/full_run.mp4"></video>
+  <p class="cap">Full official course, autonomous run (uncut)</p>
+</section>
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p class="abstract">The official map of the course requires a humanoid to handle rough terrain, stairs, a soccer shot, hurdles and a bonus jump in one run. We train one policy per obstacle in Isaac Lab (cyclo_lab) for the ROBOTIS AI Sapiens K1: reward-based RL for flat, rough, stairs and hurdle walking, and motion imitation for the soccer kick (CMU mocap 74_06, with a goal reward) and the bonus jump (Kimodo jump_60_130). The policies are exported to ONNX and deployed in MuJoCo on the official course. An autonomous driver switches between skills by course section. In a headless evaluation on a clean clone (seeds 0&ndash;4, CPU), the robot completed the course 5/5 times, scored the goal 5/5 and cleared the bonus hurdle 5/5. The mean lap time was 112.30 s (min 98.22 s, max 122.62 s), and the mean finish including the bonus was 124.50 s.</p>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <img class="fig" src="static/images/pipeline.svg" alt="Pipeline from Isaac Lab training to ONNX policies, MuJoCo official course and autonomous skill switching">
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid">
+      <div class="card"><div class="ph" data-skill="flat">video coming soon</div><h3>Flat</h3><p>Reward-based RL (locomotion).</p></div>
+      <div class="card"><div class="ph" data-skill="rough">video coming soon</div><h3>Rough</h3><p>Reward-based RL on the rough-terrain strip.</p></div>
+      <div class="card"><div class="ph" data-skill="stairs">video coming soon</div><h3>Stairs</h3><p>Reward-based RL for the stairs.</p></div>
+      <div class="card"><div class="ph" data-skill="hurdle">video coming soon</div><h3>Hurdle</h3><p>Reward-based RL for the small hurdles.</p></div>
+      <div class="card"><div class="ph" data-skill="kick">video coming soon</div><h3>Soccer kick</h3><p>Motion imitation + goal reward. Reference: CMU mocap 74_06.</p></div>
+      <div class="card"><div class="ph" data-skill="jump">video coming soon</div><h3>Jump</h3><p>Motion imitation. Reference: Kimodo jump_60_130.</p></div>
+  </div>
+</section>
+
+<section id="challenges">
+  <h2>Key Challenges</h2>
+  <div class="chal"><h3>(a) Jump: lands in Isaac, fails in MuJoCo</h3><dl>
+    <dt>Observation</dt><dd>The jump policy lands in Isaac Lab but fails in MuJoCo. Failure rate: <span class="todo">TODO: no figure in reports/</span>.</dd>
+    <dt>Hypothesis</dt><dd>The reference clip exceeds the actuator joint-velocity limits (up to 1.72&times; for 6 joints), and MuJoCo applies a different velocity limit than the Isaac training default (11.519 rad/s).</dd>
+    <dt>Experiment</dt><dd>Retrain with the leg joint-velocity limit randomized, U(11.519, 40) rad/s (ankle roll U(20.944, 40)), so the policy sees MuJoCo's conditions.</dd>
+    <dt>Result</dt><dd>The retrained policy (jump130) clears the bonus hurdle 5/5 in the MuJoCo run (see Results). Whether it also works at the true 11.519 rad/s limit is unverified (reports/jump130_setup.md).</dd>
+  </dl></div>
+  <div class="chal"><h3>(b) Soccer shot: tracking the motion and scoring</h3><dl>
+    <dt>Observation</dt><dd>With the stage-1 policy, only 8.3% of 4096 trials scored; 36% of contacts inside the valid zone did not use the right foot.</dd>
+    <dt>Hypothesis</dt><dd>A pure motion-tracking reward does not push the ball toward the goal, so a goal term is needed.</dd>
+    <dt>Experiment</dt><dd>Reward = 0.5 &times; motion tracking + 0.5 &times; goal. The goal half is split 70 for scoring and 30 for direction (direction &sigma; widened from 0.15 to 0.30 rad).</dd>
+    <dt>Result</dt><dd>On a scored trial the goal term carries about 0.51&ndash;0.53 of the reward, close to the designed 0.50. Final trained-policy scoring rate in training: <span class="todo">TODO: not in reports/</span>. In the full course run the goal was scored 5/5.</dd>
+  </dl></div>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <table class="tbl">
+    <tr><th>Metric</th><th>Result (5 seeds)</th></tr>
+    <tr><td>Course completion</td><td>5 / 5</td></tr>
+    <tr><td>Goal scored</td><td>5 / 5</td></tr>
+    <tr><td>Bonus hurdle cleared</td><td>5 / 5</td></tr>
+    <tr><td>Lap time (mean / min / max)</td><td>112.30 s / 98.22 s / 122.62 s</td></tr>
+    <tr><td>Finish incl. bonus (mean)</td><td>124.50 s</td></tr>
+  </table>
+  <p class="note">Headless evaluation on a clean clone (official course repo @ 6ebcef6b, CPU, seeds 0&ndash;4). The headless log reports a fall after the bonus jump; in the viewer the robot lands and stays up. The cause of the log entry is not investigated yet.</p>
+</section>
+
+<section id="ack">
+  <h2>Acknowledgements</h2>
+  <p class="ack">ROBOTIS ai_sapiens and cyclo_lab; NVIDIA Isaac Lab, Kimodo and SOMA Retargeter; the official course lab-dream/kw_rl_termprj_2026.<br>
+  The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</p>
+</section>
+</div>
+<footer>K1 RL Mission Race &middot; <a href="https://github.com/26720726a/k1-rl-mission-race">GitHub</a></footer>
+</body></html>

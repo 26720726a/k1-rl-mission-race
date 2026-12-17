@@ -10,9 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://26720726a.github.io/k1-rl-mission-race/"><img src="https://img.shields.io/badge/Project-Page-black?style=for-the-badge"></a>
   <a href="#demo"><img src="https://img.shields.io/badge/Demo-Video-red?style=for-the-badge"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/Quick-Start-blue?style=for-the-badge"></a>
-  <a href="docs/"><img src="https://img.shields.io/badge/Docs-Reports-green?style=for-the-badge"></a>
+  <a href="reports/"><img src="https://img.shields.io/badge/Docs-Reports-green?style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -72,7 +73,7 @@ Note: the headless log reports a fall after the bonus jump; in the viewer the ro
 > **요약 (한국어)**
 > 1. ROBOTIS AI Sapiens K1 로봇의 보행·모션 스킬을 Isaac Lab(cyclo_lab)에서 학습하고, MuJoCo 공식 맵에서 구간별 스킬 전환으로 자율 주행합니다.
 > 2. 이 레포는 학습된 ONNX 정책과 자율 주행 코드만 담고, 공식 코스 레포(kw_rl_termprj_2026)는 직접 clone 해야 합니다(아래 Quick Start).
-> 3. `docs/` 문서 속 경로(`/home/...`, `~/rl_project`)는 작성 당시 로컬 기준입니다.
+> 3. `reports/` 문서 속 경로(`/home/...`, `~/rl_project`)는 작성 당시 로컬 기준입니다.
 
 RL-based locomotion & motion skills for ROBOTIS AI Sapiens K1 — trained in Isaac Lab (cyclo_lab), autonomous mission run in MuJoCo
 
@@ -179,9 +180,9 @@ policies/     8 ONNX policies + sim2real.yaml + skill config (K1_PRACTICE_ROOT d
 motions/      jump_60_130.csv, cmu_kick_right_74_06_e154_k34.npz (read by the drivers)
 training/     cyclo_lab overlay + patch (reference only, not run-verified)
 motion_clip/  clip sources (json, bvh, csv, npz) and conversion scripts
-docs/         selected reports (Korean, original text)
+reports/      selected reports (docs/ = project page) (Korean, original text)
 ```
-`docs/` was written locally: paths such as `/home/...` or `~/rl_project` inside **docs 의 경로는 작성 당시 로컬 기준**입니다 (not edited).
+`reports/` was written locally: paths such as `/home/...` or `~/rl_project` inside **reports 의 경로는 작성 당시 로컬 기준**입니다 (not edited).
 
 ## Training (optional, not verified)
 Needs Isaac Sim / Isaac Lab through cyclo_lab (Docker) and `git lfs`.
