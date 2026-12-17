@@ -78,8 +78,6 @@ Note: the headless log reports a fall after the bonus jump; in the viewer the ro
 RL-based locomotion & motion skills for ROBOTIS AI Sapiens K1 — trained in Isaac Lab (cyclo_lab), autonomous mission run in MuJoCo
 
 
-https://github.com/user-attachments/assets/bd543eec-9bfd-4858-9406-a11c27d07ed2
-
 **Demo** — full official course, autonomous run (uncut, 1 seed)
 
 ## Quick Start
